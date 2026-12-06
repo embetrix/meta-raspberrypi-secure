@@ -12,40 +12,49 @@ Skip libuboot_get_namespace() when no namespace was requested. The ctx
 from libuboot_read_config_ext() is already valid for the legacy single
 namespace.
 
+Refresh for SWUpdate 2026.12, retaining the original context on namespace
+lookup failure so the caller can release it.
+
 Upstream-Status: Pending
 Signed-off-by: Ayoub Zaki <ayoub.zaki@embetrix.com>
 ---
- core/swupdate_vars.c | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ core/swupdate_vars.c | 22 +++++++++++-----------
+ 1 file changed, 11 insertions(+), 11 deletions(-)
 
 diff --git a/core/swupdate_vars.c b/core/swupdate_vars.c
-index b2074946..2e2662ab 100644
+index 95e02554..e4e654fc 100644
 --- a/core/swupdate_vars.c
 +++ b/core/swupdate_vars.c
-@@ -35,8 +35,6 @@ int swupdate_vars_initialize(struct uboot_ctx **ctx, const char *namespace)
- 	int ret;
+@@ -36,6 +36,4 @@
  
  	if (!namespace || !strlen(namespace)) {
 -		if(!namespace_default)
 -			return -EINVAL;
  		namespace = namespace_default;
  	}
- 
-@@ -46,10 +44,12 @@ int swupdate_vars_initialize(struct uboot_ctx **ctx, const char *namespace)
- 		return -EINVAL;
+@@ -47,13 +45,15 @@
  	}
  
--	*ctx = libuboot_get_namespace(*ctx, namespace);
--	if (!*ctx) {
+-	/*
+-	 * On error, keep the list in ctx: the caller releases it
+-	 */
+-	struct uboot_ctx *nsctx = libuboot_get_namespace(*ctx, namespace);
+-	if (!nsctx) {
 -		ERROR("Cannot get namespace %s from %s", namespace, get_fwenv_config());
 -		return -EINVAL;
+-	}
+-	*ctx = nsctx;
 +	if (namespace && strlen(namespace)) {
-+		*ctx = libuboot_get_namespace(*ctx, namespace);
-+		if (!*ctx) {
++		/*
++		 * On error, keep the list in ctx: the caller releases it
++		 */
++		struct uboot_ctx *nsctx = libuboot_get_namespace(*ctx, namespace);
++		if (!nsctx) {
 +			ERROR("Cannot get namespace %s from %s", namespace, get_fwenv_config());
 +			return -EINVAL;
 +		}
- 	}
++		*ctx = nsctx;
++	}
  
  	if (libuboot_open(*ctx) < 0) {
 -- 
