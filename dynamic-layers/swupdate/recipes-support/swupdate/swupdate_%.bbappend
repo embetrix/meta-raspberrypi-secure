@@ -2,11 +2,7 @@ FILESEXTRAPATHS:prepend := "${THISDIR}/files:"
 
 SRC_URI:append = " \
      file://0001-tools-optional-reboot-into-RPi-tryboot-mode.patch \
-     file://0002-channel_curl-fix-wrong-evaluation-for-pkcs11-sslcert.patch \
-     file://0003-channel_curl-support-OpenSSL-provider-for-PKCS-11-UR.patch \
      file://0005-swupdate_vars-support-legacy-fw_env.config-no-namesp.patch \
-     file://0006-crypto-CMS-add-CONFIG_CMS_REQUIRE_HYBRID_PQC-to-requ.patch \
-     file://0007-channel-add-tls_group-option-to-restrict-TLS-key-exc.patch \
      file://swupdate.cfg \
      file://suricatta.conf \
      file://20-suricatta-args \
