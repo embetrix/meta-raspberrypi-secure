@@ -68,6 +68,7 @@ software =
 				type       = "raw";
 				compressed = "zlib";
 				encrypted  = true;
+				installed-directly = true;
 				sha256     = "$swupdate_get_sha256(@@IMAGE@@-@@MACHINE@@.rootfs.@@ROOTFS_TYPE@@.avbverity.gz)";
 				install-if-different = @@RPI_SWUPDATE_INSTALL_IF_DIFFERENT@@;
 			}
