@@ -210,7 +210,7 @@ repository URLs and the build configuration.
 | [meta-security](https://git.yoctoproject.org/meta-security/tree/?h=wrynose) | `wrynose` | meta-security, meta-integrity and meta-tpm (optional) |
 | [meta-selinux](https://git.yoctoproject.org/meta-selinux/tree/?h=wrynose) | `wrynose` | meta-selinux (optional) |
 | [meta-avb](https://github.com/embetrix/meta-avb/tree/wrynose) | `wrynose` | meta-avb |
-| [meta-sca](https://github.com/priv-kweihmann/meta-sca/tree/wrynose) | `wrynose` | meta-sca |
+| [meta-sca](https://github.com/priv-kweihmann/meta-sca/tree/wrynose) | `wrynose` | meta-sca (optional) |
 | [meta-swupdate](https://github.com/sbabic/meta-swupdate/tree/wrynose) | `wrynose` | meta-swupdate (optional) |
 
 ## Supported Hardware

@@ -64,17 +64,8 @@ EXTRA_IMAGE_FEATURES:remove = "${@bb.utils.contains('RPI_SECURITY_PROFILE', 'pro
 IMAGE_CLASSES += "${@bb.utils.contains('RPI_SECURITY_PROFILE', 'prod', 'sbom-cve-check', '', d)}"
 require conf/distro/include/cve-extra-exclusions.inc
 
-# Enable SCA checks
-INHERIT += "sca"
-SCA_ENABLE = "${@bb.utils.contains('RPI_SECURITY_PROFILE', 'prod', '1', '0', d)}"
-#SCA_WARNING_LEVEL = "${@bb.utils.contains('RPI_SECURITY_PROFILE', 'prod', 'error', 'warning', d)}"
-SCA_WARNING_LEVEL = "warning"
-SCA_AUTO_INH_ON_IMAGE = "1"
-SCA_AUTO_INH_ON_RECIPE = "0"
-SCA_VERBOSE_OUTPUT = "0"
-SCA_SCOPE_FILTER = "security"
-SCA_ENABLED_MODULES_RECIPE = "cppcheck flawfinder bandit shellcheck detectsecrets kconfighard"
-SCA_ENABLED_MODULES_IMAGE  = "shellcheck detectsecrets bandit"
+# Optional SCA configuration (the collection is supplied by meta-sca).
+require ${@bb.utils.contains('BBFILE_COLLECTIONS', 'meta-sca', 'dynamic-layers/sca/conf/distro/include/rpi-secure-sca.inc', '', d)}
 
 # Licenses accepted for this distro configuration:
 # Please check this legal notice:

@@ -1,0 +1,11 @@
+# Enable SCA checks
+INHERIT += "sca"
+SCA_ENABLE = "${@bb.utils.contains('RPI_SECURITY_PROFILE', 'prod', '1', '0', d)}"
+#SCA_WARNING_LEVEL = "${@bb.utils.contains('RPI_SECURITY_PROFILE', 'prod', 'error', 'warning', d)}"
+SCA_WARNING_LEVEL = "warning"
+SCA_AUTO_INH_ON_IMAGE = "1"
+SCA_AUTO_INH_ON_RECIPE = "0"
+SCA_VERBOSE_OUTPUT = "0"
+SCA_SCOPE_FILTER = "security"
+SCA_ENABLED_MODULES_RECIPE = "cppcheck flawfinder bandit shellcheck detectsecrets kconfighard"
+SCA_ENABLED_MODULES_IMAGE  = "shellcheck detectsecrets bandit"
