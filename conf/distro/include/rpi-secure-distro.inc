@@ -43,7 +43,6 @@ require ${@bb.utils.contains('BBFILE_COLLECTIONS', 'tpm-layer', 'dynamic-layers/
 
 # IMA/EVM Rootfs Signing
 INHERIT += "ima-evm-rootfs"
-IMAGE_CLASSES += "ima-evm-rootfs-extra"
 
 # AVB/DM-Verity configuration
 IMAGE_CLASSES += "avb-verity"
